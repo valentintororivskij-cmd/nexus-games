@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Мій профіль</h1>
+
+    <p>Ім'я користувача: {{ user.username }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Телефон: {{ user.phone_number }}</p>
+    <p>Дата народження: {{ profile.birth_date|default:"Не вказана" }}</p>
+    <p>Адреса: {{ profile.address|default:"Не вказана" }}</p>
+{% endblock %}

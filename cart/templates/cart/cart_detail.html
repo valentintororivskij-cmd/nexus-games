@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Мій кошик</h1>
+
+<div id="cart-items">
+    {% if items %}
+        {% for item in items %}
+            <div class="cart-item">
+                <h3>{{ item.product.name }}</h3>
+
+                <p>Ціна: {{ item.product.price }} грн</p>
+                <p>Кількість: {{ item.quantity }}</p>
+                <p>Сума: {{ item.total_price }} грн</p>
+
+                <form method="post"
+                      action="{% url 'cart_remove' item.product.id %}"
+                      class="cart-remove-form">
+                    {% csrf_token %}
+                    <button type="submit">Видалити</button>
+                </form>
+            </div>
+            <hr>
+        {% endfor %}
+
+        <h2 id="cart-total">Разом: {{ total_price }} грн</h2>
+    {% else %}
+        <p>Кошик порожній.</p>
+    {% endif %}
+</div>
+
+<script>
+document.querySelectorAll(".cart-remove-form").forEach(form => {
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const response = await fetch(form.action, {
+            method: "POST",
+            headers: {
+                "X-Requested-With": "XMLHttpRequest",
+                "X-CSRFToken": form.querySelector(
+                    "[name=csrfmiddlewaretoken]"
+                ).value
+            }
+        });
+
+        if (response.ok) {
+            window.location.reload();
+        }
+    });
+});
+</script>
+{% endblock %}

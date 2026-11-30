@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="game-detail">
+
+    <div class="game-gallery">
+        {% with image=product.images.first %}
+            {% if image %}
+                <img src="{{ image.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="no-image">ЗОБРАЖЕННЯ ВІДСУТНЄ</div>
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="game-information">
+
+        <p class="hero-label">NEXUS GAMES STORE</p>
+
+        <h1>{{ product.name }}</h1>
+
+        <div class="game-tags">
+            <span>{{ product.get_platform_display }}</span>
+            {% if product.age_rating %}
+                <span>PEGI {{ product.age_rating }}</span>
+            {% endif %}
+        </div>
+
+        <p class="game-description">
+            {{ product.description }}
+        </p>
+
+        {% if product.publisher %}
+            <p><strong>Видавець:</strong> {{ product.publisher }}</p>
+        {% endif %}
+
+        <p><strong>Видання:</strong> {{ product.edition }}</p>
+
+        <div class="game-price">
+            {{ product.price }} грн
+        </div>
+
+        {% if product.stock > 0 %}
+            <p class="stock-available">Є в наявності</p>
+
+            <form method="post" action="{% url 'cart_add' product.id %}">
+                {% csrf_token %}
+                <button type="submit" class="buy-button">
+                    ДОДАТИ В КОШИК
+                </button>
+            </form>
+        {% else %}
+            <p class="stock-empty">Немає в наявності</p>
+        {% endif %}
+
+        <a href="{% url 'home' %}" class="back-button">
+            ← ПОВЕРНУТИСЯ ДО КАТАЛОГУ
+        </a>
+
+    </div>
+
+</section>
+
+<section class="reviews-section">
+
+    <h2>ВІДГУКИ ГРАВЦІВ</h2>
+
+    <div class="review-form">
+        <h3>ЗАЛИШИТИ ВІДГУК</h3>
+
+        {% if user.is_authenticated %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit" class="buy-button">
+                    НАДІСЛАТИ ВІДГУК
+                </button>
+            </form>
+        {% else %}
+            <p>Щоб залишити відгук, увійди у свій акаунт.</p>
+            <a href="{% url 'login' %}" class="buy-button">
+                УВІЙТИ
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="reviews-list">
+
+        {% for review in reviews %}
+            <div class="review-card">
+                <h3>{{ review.user.username }}</h3>
+
+                <p class="review-rating">
+                    Оцінка: {{ review.rating }}/5
+                </p>
+
+                <p>{{ review.comment }}</p>
+
+                <small>{{ review.created_at|date:"d.m.Y H:i" }}</small>
+            </div>
+        {% empty %}
+            <p>Поки що відгуків немає. Будь першим!</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

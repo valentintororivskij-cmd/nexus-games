@@ -1,0 +1,50 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GAME ZONE</title>
+      {% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>GAME<span>ZONE</span></h1>
+            <p>PLAY. WIN. REPEAT.</p>
+        </div>
+
+        <nav>
+            <a href="/">Головна</a>
+            <a href="/accounts/register/">Реєстрація</a>
+            <a href="/accounts/login/">Вхід</a>
+            <a href="/accounts/profile/">Профіль</a>
+            <a href="/cart/">Кошик ({{ cart_count|default:0 }})</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <p class="hero-label">WELCOME TO GAME ZONE</p>
+        <h2>ТВІЙ СВІТ <span>ІГОР</span></h2>
+        <p>Відкривай нові світи. Обирай улюблені ігри. Грай на максимум!</p>
+    </section>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <h2>GAME<span>ZONE</span></h2>
+        <p>Твоя гра. Твій світ.</p>
+        <p>© 2026 GAME ZONE</p>
+    </footer>
+
+</body>
+</html>

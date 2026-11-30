@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="catalog">
+    <p class="hero-label">NEXUS GAMES STORE</p>
+
+    <h1>ОБИРАЙ СВОЮ НАСТУПНУ ГРУ</h1>
+
+    <p>Найкращі ігри для PlayStation в одному місці</p>
+
+    <form method="GET" class="search-form">
+        <input
+            type="text"
+            name="q"
+            placeholder="Введи назву гри..."
+            value="{{ query }}"
+        >
+        <button type="submit">Шукати</button>
+    </form>
+
+    <div class="products">
+
+        {% for product in products %}
+
+            <div class="product-card">
+
+                {% with image=product.images.first %}
+                    {% if image %}
+                        <img src="{{ image.image.url }}" alt="{{ product.name }}">
+                    {% endif %}
+                {% endwith %}
+
+                <div class="product-info">
+                    <h2>{{ product.name }}</h2>
+
+                    <p>{{ product.description|truncatewords:15 }}</p>
+
+                    <h3>{{ product.price }} грн</h3>
+
+                    <a class="buy-button"
+                       href="{% url 'product_detail' product.id %}">
+                        ДЕТАЛЬНІШЕ
+                    </a>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>Ігор за твоїм запитом не знайдено.</p>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}
