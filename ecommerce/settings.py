@@ -32,7 +32,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     "0.0.0.0",
-    "nexus-games.onrender.com",
+    "nexus-games-4.onrender.com",
 ]
 
 
