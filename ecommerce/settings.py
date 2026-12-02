@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-&y#-&_wpl!d1g3f6enz3jj3#8esccxo!&^)oy_5(tzpzherhk_'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 ALLOWED_HOSTS = [
     "nexus-games.onrender.com",
 ]
@@ -32,7 +32,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     "0.0.0.0",
-    "nexus-games-4.onrender.com",
+    "nexus-games.onrender.com",
 ]
 
 
